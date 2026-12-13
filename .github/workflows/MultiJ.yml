@@ -1,0 +1,14 @@
+name: MultiJ Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "multij-*"
+
+jobs:
+  build:
+    uses: ./.github/workflows/ide_build_and_upload.yml
+    with:
+      product: intellij_idea
+      artifacts_dir: out/multij/artifacts
